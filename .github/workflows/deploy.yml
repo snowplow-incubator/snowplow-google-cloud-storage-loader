@@ -5,6 +5,9 @@ on:
     tags:
       - '*'
 
+permissions:
+  contents: read
+
 jobs:
   run_snyk:
     if: ${{ !contains(github.ref, 'rc') }}
@@ -146,6 +149,8 @@ jobs:
             --region=europe-west1"
 
   deploy_github:
+    permissions:
+      contents: write # create the GitHub release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
